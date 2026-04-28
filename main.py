@@ -36,16 +36,18 @@ async def groq_inference(content: str):
     Real ML inference using Groq API.
     """
     prompt = f"""
-    Analyze the following text to determine if it is likely 'FAKE' news (misinformation, clickbait, highly sensationalized) or 'REAL' news (objective, factual).
+    Act as a highly skeptical and professional fact-checker. Your job is to analyze the following text and detect if it is 'FAKE' news (misinformation, clickbait, highly sensationalized, propaganda, or lacking evidence) or 'REAL' news (objective, factual, well-sourced).
     
-    If you determine it is FAKE, explicitly state the reasons why it is fake (e.g., sensationalism, lack of sources, emotional manipulation).
-    If you determine it is REAL, explicitly state the reasons why it is real (e.g., objective tone, verifiable facts).
+    Instructions:
+    1. Look closely for logical fallacies, emotional manipulation, extreme language, or lack of verifiable sources. If these are present, it is likely FAKE.
+    2. Look for objective tone, neutral reporting, and verifiable facts. If these are present, it is likely REAL.
+    3. Be extremely critical. Do not assume the text is true just because it is written convincingly.
 
     Respond ONLY with a valid JSON object in the exact following format:
     {{
         "prediction": "FAKE" or "REAL",
-        "confidence": a float between 0.0 and 1.0,
-        "reasoning": "A clear and detailed explanation of why the news is fake or real."
+        "confidence": a float between 0.0 and 1.0 (e.g., 0.85),
+        "reasoning": "A clear and detailed explanation of why the news is fake or real, citing specific examples from the text."
     }}
 
     Text to analyze:
@@ -61,7 +63,7 @@ async def groq_inference(content: str):
                     "content": prompt,
                 }
             ],
-            model="llama-3.1-8b-instant",
+            model="llama-3.3-70b-versatile",
             temperature=0.1,
             response_format={"type": "json_object"}
         )
