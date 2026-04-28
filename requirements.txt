@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+newspaper3k
+lxml[html_clean]
+groq
+python-dotenv
